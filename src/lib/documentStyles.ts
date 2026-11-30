@@ -214,7 +214,7 @@ export const DOCUMENT_CSS = `
   }
 
   .items-table td.desc-cell {
-    text-align: left;
+    text-align: left !important;
     white-space: pre-wrap;
     word-break: break-word;
     overflow-wrap: anywhere;

@@ -68,24 +68,27 @@ export function buildQuotationHtml(
   const itemRowsHtml = itemRows
     .map((item) => {
       const qty = parseFloat(item.qty) || 0;
-      let rate = parseFloat(item.rate) || 0;
-      if (item.isNegative) {
-        rate = -Math.abs(rate);
-      }
+      const rate = parseFloat(item.rate) || 0;
+      const isDiscounted = !!item.isNegative;
       const gstRate = parseFloat(item.gstRate) || 0;
-      const amount = qty * rate;
-      const igst = amount * (gstRate / 100);
+      const amount = isDiscounted ? 0 : qty * rate;
+      const igst = isDiscounted ? 0 : amount * (gstRate / 100);
       const total = amount + igst;
+
+      const descHtml = item.description.replace(/\n/g, "<br>");
+      const waivedTag = isDiscounted
+        ? ` <span style="font-size: 7.5pt; color: #16a34a; font-style: italic; font-weight: 600; white-space: nowrap;">(Waived)</span>`
+        : "";
 
       return `
       <tr>
-        <td class="desc-cell">${item.description.replace(/\n/g, "<br>")}</td>
+        <td class="desc-cell">${descHtml}${waivedTag}</td>
         <td class="center-cell">${item.gstRate}%</td>
         <td class="center-cell">${item.qty}</td>
-        <td class="num-cell">${symbol}${formatVal(Math.abs(rate))}</td>
-        <td class="num-cell">${symbol}${formatVal(Math.abs(amount))}</td>
-        <td class="num-cell">${symbol}${formatVal(Math.abs(igst))}</td>
-        <td class="num-cell">${symbol}${formatVal(Math.abs(total))}</td>
+        <td class="num-cell">${symbol}${formatVal(rate)}</td>
+        <td class="num-cell">${symbol}${formatVal(amount)}</td>
+        <td class="num-cell">${symbol}${formatVal(igst)}</td>
+        <td class="num-cell">${symbol}${formatVal(total)}</td>
       </tr>`;
     })
     .join("");

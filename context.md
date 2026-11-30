@@ -332,6 +332,14 @@ From `new uk client/implementation_plan.md`:
 - [x] Updated print & PDF builder templates in `src/lib/invoiceBuilder.ts` and `src/lib/quotationBuilder.ts` to output `SAC`.
 - [x] Verified zero TypeScript compilation errors (`pnpm tsc --noEmit`).
 
+### Phase 19: Discounted & Waived Line Item Logic (November 30, 2026) ✅
+
+- [x] Refactored `calcInvoiceTotals` and `calcQuotationTotal` to treat negative/discount-toggled line items as 100% discounted / waived services (excluded from billable subtotal and taxes).
+- [x] Updated `InvoicePreviewTable.tsx` and `QuotationPreviewTable.tsx` to render discounted items with original rate crossed out (`line-through`), a prominent `Discounted (100% Off)` badge, and green `FREE` labels for amount and total columns.
+- [x] Updated print and PDF builder templates in `invoiceBuilder.ts` and `quotationBuilder.ts` to reflect the exact same discounted badges, struck-through rates, and `FREE` amounts in exported PDFs.
+- [x] Updated form toggles in `InvoiceItemRowForm.tsx` and `QuotationItemRowForm.tsx` with clear `FREE` toggle states and helpful tooltips.
+- [x] Verified zero TypeScript compilation errors (`pnpm tsc --noEmit`).
+
 ---
 
 ## 6. Assets Reference

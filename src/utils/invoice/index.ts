@@ -14,14 +14,13 @@ export function calcInvoiceTotals(
 
   const processedItems = (items || [])?.map((item) => {
     const qty = parseFloat(item?.qty) || 0;
-    let rate = parseFloat(item?.rate) || 0;
-    if (item?.isNegative) {
-      rate = -Math.abs(rate);
-    }
+    const rate = parseFloat(item?.rate) || 0;
+    const isDiscounted = !!item?.isNegative;
     const gstRatePercent = parseFloat(item?.gstRate) || 0;
 
-    const amount = qty * rate;
-    const igst = amount * (gstRatePercent / 100);
+    // If item is discounted (100% discount / waived), it is shown on invoice but total contribution is 0
+    const amount = isDiscounted ? 0 : qty * rate;
+    const igst = isDiscounted ? 0 : amount * (gstRatePercent / 100);
     const itemTotal = amount + igst;
 
     monthlySubtotal += amount;
@@ -32,6 +31,9 @@ export function calcInvoiceTotals(
       amount,
       igst,
       total: itemTotal,
+      originalRate: rate,
+      originalAmount: qty * rate,
+      isDiscounted,
     };
   });
 

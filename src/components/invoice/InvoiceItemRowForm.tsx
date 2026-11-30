@@ -84,15 +84,17 @@ export function InvoiceItemRowForm({
             <button
               type="button"
               onClick={() => onChangeField("isNegative", !item?.isNegative)}
-              className={`px-2.5 py-1.5 text-sm font-bold border border-r-0 rounded-l transition-colors duration-150 cursor-pointer flex items-center justify-center min-w-[32px] ${
+              className={`px-2.5 py-1.5 text-xs font-semibold border border-r-0 rounded-l transition-colors duration-150 cursor-pointer flex items-center justify-center min-w-[36px] ${
                 item?.isNegative
-                  ? "bg-red-50 border-red-200 text-red-650 hover:bg-red-100"
-                  : "bg-green-50 border-green-200 text-green-650 hover:bg-green-100"
+                  ? "bg-gray-100 border-gray-300 text-gray-700 hover:bg-gray-200"
+                  : "bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100"
               }`}
               title={
-                item?.isNegative ? "Negative (discount/deduction)" : "Positive"
+                item?.isNegative
+                  ? "Item is waived (100% discount, excluded from total)"
+                  : "Click to waive this item (100% discount)"
               }>
-              {item?.isNegative ? "−" : "+"}
+              {item?.isNegative ? "Waived" : "+"}
             </button>
             <input
               type="number"

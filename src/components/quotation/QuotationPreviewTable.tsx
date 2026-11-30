@@ -141,13 +141,11 @@ export function QuotationPreviewTable({
       <tbody>
         {filteredItems.map((item, idx) => {
           const qty = parseFloat(item.qty) || 0;
-          let rate = parseFloat(item.rate) || 0;
-          if (item.isNegative) {
-            rate = -Math.abs(rate);
-          }
+          const rate = parseFloat(item.rate) || 0;
+          const isDiscounted = !!item.isNegative;
           const gstRate = parseFloat(item.gstRate) || 0;
-          const amount = qty * rate;
-          const igst = amount * (gstRate / 100);
+          const amount = isDiscounted ? 0 : qty * rate;
+          const igst = isDiscounted ? 0 : amount * (gstRate / 100);
           const total = amount + igst;
 
           return (
@@ -164,7 +162,20 @@ export function QuotationPreviewTable({
                   color: "#111",
                   fontWeight: "normal",
                 }}>
-                {item.description}
+                <span>{item.description}</span>
+                {isDiscounted && (
+                  <span
+                    style={{
+                      fontSize: "7.5pt",
+                      color: "#16a34a",
+                      fontStyle: "italic",
+                      fontWeight: 600,
+                      marginLeft: "6px",
+                      whiteSpace: "nowrap",
+                    }}>
+                    (Waived)
+                  </span>
+                )}
               </td>
               <td
                 style={{
@@ -198,8 +209,7 @@ export function QuotationPreviewTable({
                   color: "#111",
                   fontWeight: "normal",
                 }}>
-                {symbol}
-                {formatVal(Math.abs(rate))}
+                {symbol}{formatVal(rate)}
               </td>
               <td
                 style={{
@@ -211,8 +221,7 @@ export function QuotationPreviewTable({
                   color: "#111",
                   fontWeight: "normal",
                 }}>
-                {symbol}
-                {formatVal(Math.abs(amount))}
+                {symbol}{formatVal(amount)}
               </td>
               <td
                 style={{
@@ -224,8 +233,7 @@ export function QuotationPreviewTable({
                   color: "#111",
                   fontWeight: "normal",
                 }}>
-                {symbol}
-                {formatVal(Math.abs(igst))}
+                {symbol}{formatVal(igst)}
               </td>
               <td
                 style={{
@@ -237,8 +245,7 @@ export function QuotationPreviewTable({
                   color: "#111",
                   fontWeight: "normal",
                 }}>
-                {symbol}
-                {formatVal(Math.abs(total))}
+                {symbol}{formatVal(total)}
               </td>
             </tr>
           );
