@@ -4,6 +4,7 @@ export interface InvoiceLineItem {
   qty: string;
   rate: string;
   isNegative?: boolean;
+  amountMode?: "add" | "waived" | "subtract";
 }
 
 export interface InvoiceData {

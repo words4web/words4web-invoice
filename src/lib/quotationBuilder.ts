@@ -27,7 +27,13 @@ export function buildQuotationHtml(
   const isUsd = currency === "USD";
   const isCgstSgst =
     (!currency || currency === "INR") && data.gstType === "CGST_SGST";
-  const taxHeader1 = isSst ? "SST %" : isVat ? "VAT %" : isUsd ? "Tax %" : "GST";
+  const taxHeader1 = isSst
+    ? "SST %"
+    : isVat
+      ? "VAT %"
+      : isUsd
+        ? "Tax %"
+        : "GST";
   const taxHeader2 = isSst
     ? "SST"
     : isVat
@@ -69,26 +75,31 @@ export function buildQuotationHtml(
     .map((item) => {
       const qty = parseFloat(item.qty) || 0;
       const rate = parseFloat(item.rate) || 0;
-      const isDiscounted = !!item.isNegative;
+      const mode = item.amountMode ?? (item.isNegative ? "waived" : "add");
+      const isDiscounted = mode === "waived";
+      const isSubtract = mode === "subtract";
       const gstRate = parseFloat(item.gstRate) || 0;
-      const amount = isDiscounted ? 0 : qty * rate;
+      const amount = isDiscounted ? 0 : isSubtract ? -(qty * rate) : qty * rate;
       const igst = isDiscounted ? 0 : amount * (gstRate / 100);
       const total = amount + igst;
+      const fmtCurrency = (v: number) => `${symbol}${formatVal(Math.abs(v))}`;
 
       const descHtml = item.description.replace(/\n/g, "<br>");
       const waivedTag = isDiscounted
         ? ` <span style="font-size: 7.5pt; color: #16a34a; font-style: italic; font-weight: 600; white-space: nowrap;">(Waived)</span>`
-        : "";
+        : isSubtract
+          ? ` <span style="font-size: 7.5pt; color: #16a34a; font-style: italic; font-weight: 600; white-space: nowrap;">(Discount)</span>`
+          : "";
 
       return `
       <tr>
         <td class="desc-cell">${descHtml}${waivedTag}</td>
         <td class="center-cell">${item.gstRate}%</td>
         <td class="center-cell">${item.qty}</td>
-        <td class="num-cell">${symbol}${formatVal(rate)}</td>
-        <td class="num-cell">${symbol}${formatVal(amount)}</td>
-        <td class="num-cell">${symbol}${formatVal(igst)}</td>
-        <td class="num-cell">${symbol}${formatVal(total)}</td>
+        <td class="num-cell">${fmtCurrency(isSubtract ? -Math.abs(rate) : rate)}</td>
+        <td class="num-cell">${fmtCurrency(amount)}</td>
+        <td class="num-cell">${fmtCurrency(igst)}</td>
+        <td class="num-cell">${fmtCurrency(total)}</td>
       </tr>`;
     })
     .join("");

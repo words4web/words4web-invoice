@@ -13,7 +13,13 @@ export function InvoicePreviewTable({
   const isUsd = currency === "USD";
   const isCgstSgst =
     (!currency || currency === "INR") && gstType === "CGST_SGST";
-  const taxHeader1 = isSst ? "SST %" : isVat ? "VAT %" : isUsd ? "Tax %" : "GST";
+  const taxHeader1 = isSst
+    ? "SST %"
+    : isVat
+      ? "VAT %"
+      : isUsd
+        ? "Tax %"
+        : "GST";
   const taxHeader2 = isSst
     ? "SST"
     : isVat
@@ -142,11 +148,19 @@ export function InvoicePreviewTable({
         {filteredItems.map((item, idx) => {
           const qty = parseFloat(item.qty) || 0;
           const rate = parseFloat(item.rate) || 0;
-          const isDiscounted = !!item.isNegative;
+          const mode = item.amountMode ?? (item.isNegative ? "waived" : "add");
+          const isDiscounted = mode === "waived";
+          const isSubtract = mode === "subtract";
           const gstRate = parseFloat(item.gstRate) || 0;
-          const amount = isDiscounted ? 0 : qty * rate;
+          const amount = isDiscounted
+            ? 0
+            : isSubtract
+              ? -(qty * rate)
+              : qty * rate;
           const igst = isDiscounted ? 0 : amount * (gstRate / 100);
           const total = amount + igst;
+          const fmtCurrency = (v: number) =>
+            `${symbol}${formatVal(Math.abs(v))}`;
 
           return (
             <tr key={idx}>
@@ -172,6 +186,19 @@ export function InvoicePreviewTable({
                       whiteSpace: "nowrap",
                     }}>
                     (Waived)
+                  </span>
+                )}
+                {isSubtract && (
+                  <span
+                    style={{
+                      fontSize: "7.5pt",
+                      color: "#16a34a",
+                      fontStyle: "italic",
+                      fontWeight: 600,
+                      marginLeft: "6px",
+                      whiteSpace: "nowrap",
+                    }}>
+                    (Discount)
                   </span>
                 )}
               </td>
@@ -207,7 +234,7 @@ export function InvoicePreviewTable({
                   color: "#111",
                   fontWeight: "normal",
                 }}>
-                {symbol}{formatVal(rate)}
+                {fmtCurrency(isSubtract ? -Math.abs(rate) : rate)}
               </td>
               <td
                 style={{
@@ -219,7 +246,7 @@ export function InvoicePreviewTable({
                   color: "#111",
                   fontWeight: "normal",
                 }}>
-                {symbol}{formatVal(amount)}
+                {fmtCurrency(amount)}
               </td>
               <td
                 style={{
@@ -231,7 +258,7 @@ export function InvoicePreviewTable({
                   color: "#111",
                   fontWeight: "normal",
                 }}>
-                {symbol}{formatVal(igst)}
+                {fmtCurrency(igst)}
               </td>
               <td
                 style={{
@@ -243,7 +270,7 @@ export function InvoicePreviewTable({
                   color: "#111",
                   fontWeight: "normal",
                 }}>
-                {symbol}{formatVal(total)}
+                {fmtCurrency(total)}
               </td>
             </tr>
           );

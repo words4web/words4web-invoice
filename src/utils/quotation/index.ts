@@ -15,11 +15,13 @@ export function calcQuotationTotal(
   const processedItems = (items || [])?.map((item) => {
     const qty = parseFloat(item?.qty) || 0;
     const rate = parseFloat(item?.rate) || 0;
-    const isDiscounted = !!item?.isNegative;
+    const mode = item?.amountMode ?? (item?.isNegative ? "waived" : "add");
+    const isDiscounted = mode === "waived";
+    const isSubtract = mode === "subtract";
     const gstRatePercent = parseFloat(item?.gstRate) || 0;
 
-    // If item is discounted (100% discount / waived), it is shown on quotation but total contribution is 0
-    const amount = isDiscounted ? 0 : qty * rate;
+    // "waived" contributes 0; "subtract" deducts qty * rate; "add" adds qty * rate
+    const amount = isDiscounted ? 0 : isSubtract ? -(qty * rate) : qty * rate;
     const igst = isDiscounted ? 0 : amount * (gstRatePercent / 100);
     const itemTotal = amount + igst;
 
@@ -34,6 +36,7 @@ export function calcQuotationTotal(
       originalRate: rate,
       originalAmount: qty * rate,
       isDiscounted,
+      amountMode: mode,
     };
   });
 

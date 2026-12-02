@@ -51,7 +51,7 @@ export function InvoiceItemRowForm({
         value={item?.description}
         onChange={(val) => onChangeField("description", val)}
       />
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-[1fr_0.7fr_1.7fr] gap-2">
         <FormInput
           label={taxLabel}
           type="number"
@@ -81,21 +81,43 @@ export function InvoiceItemRowForm({
             {rateLabel}
           </label>
           <div className="flex rounded shadow-sm">
-            <button
-              type="button"
-              onClick={() => onChangeField("isNegative", !item?.isNegative)}
-              className={`px-2.5 py-1.5 text-xs font-semibold border border-r-0 rounded-l transition-colors duration-150 cursor-pointer flex items-center justify-center min-w-[36px] ${
-                item?.isNegative
-                  ? "bg-gray-100 border-gray-300 text-gray-700 hover:bg-gray-200"
-                  : "bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100"
-              }`}
-              title={
-                item?.isNegative
-                  ? "Item is waived (100% discount, excluded from total)"
-                  : "Click to waive this item (100% discount)"
-              }>
-              {item?.isNegative ? "Waived" : "+"}
-            </button>
+            {(() => {
+              const currentMode =
+                item?.amountMode ?? (item?.isNegative ? "waived" : "add");
+              const nextMode =
+                currentMode === "add"
+                  ? "waived"
+                  : currentMode === "waived"
+                    ? "subtract"
+                    : "add";
+              const label =
+                currentMode === "waived"
+                  ? "Waived"
+                  : currentMode === "subtract"
+                    ? "−"
+                    : "+";
+              const colorCls =
+                currentMode === "subtract"
+                  ? "bg-red-50 border-red-200 text-red-700 hover:bg-red-100"
+                  : currentMode === "waived"
+                    ? "bg-green-50 border-green-200 text-green-700 hover:bg-green-100"
+                    : "bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100";
+              const title =
+                currentMode === "waived"
+                  ? "Waived (100% discount) — click to switch to Subtract (−)"
+                  : currentMode === "subtract"
+                    ? "Subtract (deduct from total) — click to switch to Add (+)"
+                    : "Add (standard billable) — click to switch to Waived";
+              return (
+                <button
+                  type="button"
+                  onClick={() => onChangeField("amountMode", nextMode)}
+                  className={`px-2 py-1.5 text-xs font-semibold border border-r-0 rounded-l transition-colors duration-150 cursor-pointer flex items-center justify-center shrink-0 min-w-[32px] ${colorCls}`}
+                  title={title}>
+                  {label}
+                </button>
+              );
+            })()}
             <input
               type="number"
               placeholder="0"

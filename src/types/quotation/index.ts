@@ -4,6 +4,7 @@ export interface QuotationLineItem {
   qty: string;
   rate: string;
   isNegative?: boolean;
+  amountMode?: "add" | "waived" | "subtract";
 }
 
 export interface RateCardItem {
