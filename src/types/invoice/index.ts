@@ -31,6 +31,7 @@ export interface InvoiceData {
   qrCode?: string;
   paypalId?: string;
   gstNo?: string;
+  clientGstNo?: string;
   hsnCode?: string;
 
   // Terms & Conditions

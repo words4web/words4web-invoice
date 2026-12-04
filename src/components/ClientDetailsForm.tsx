@@ -1,8 +1,9 @@
-import { FormTextarea } from "./FormFields";
+import { FormInput, FormTextarea } from "./FormFields";
 import { ClientDetailsFormProps } from "@/types/forms";
 
 export function ClientDetailsForm({
   clientAddress,
+  clientGstNo = "",
   onChangeField,
 }: ClientDetailsFormProps) {
   return (
@@ -17,6 +18,12 @@ export function ClientDetailsForm({
           placeholder="Client Name&#10;Client Address&#10;City, State, Zip"
           value={clientAddress}
           onChange={(val) => onChangeField("clientAddress", val)}
+        />
+        <FormInput
+          label="Client GST Number"
+          placeholder="e.g. 29ABCDE1234F1Z5"
+          value={clientGstNo}
+          onChange={(val) => onChangeField("clientGstNo", val)}
         />
       </div>
     </section>

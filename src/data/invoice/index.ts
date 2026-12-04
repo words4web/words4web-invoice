@@ -31,6 +31,7 @@ export const DEFAULT_DATA: InvoiceData = {
   upiId: COMPANY.upiId,
   paypalId: "contentbypri@gmail.com",
   gstNo: "",
+  clientGstNo: "",
   hsnCode: "",
   termsAndConditions:
     "1. Please pay within 7 days from the date of invoice.\n2. Please quote invoice number when remitting funds.",

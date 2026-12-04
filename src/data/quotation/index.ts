@@ -47,6 +47,7 @@ export const DEFAULT_DATA: QuotationData = {
   upiId: COMPANY.upiId,
   paypalId: "contentbypri@gmail.com",
   gstNo: "",
+  clientGstNo: "",
   hsnCode: "",
   additionalNotes:
     "If you agree with this quotation kindly send a signed acceptance on the shared attachment and the date of commencement of the services, which is from May 2026.",

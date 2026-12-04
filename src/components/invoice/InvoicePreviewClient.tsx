@@ -78,6 +78,11 @@ export function InvoicePreviewClient({ data }: InvoicePreviewProps) {
             }}>
             {data?.clientAddress || "—"}
           </div>
+          {data?.clientGstNo && (
+            <div style={{ marginTop: "4px", color: "#111" }}>
+              GST No: {data.clientGstNo}
+            </div>
+          )}
         </div>
       </div>
       <div

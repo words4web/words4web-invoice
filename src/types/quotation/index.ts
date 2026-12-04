@@ -42,6 +42,7 @@ export interface QuotationData {
   qrCode?: string;
   paypalId?: string;
   gstNo?: string;
+  clientGstNo?: string;
   hsnCode?: string;
 
   // Terms & Conditions / Additional Notes

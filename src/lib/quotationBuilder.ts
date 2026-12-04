@@ -224,6 +224,7 @@ export function buildQuotationHtml(
       <div class="address-col right-align">
         <div class="title">Quotation For</div>
         <div class="content">${clientLines}</div>
+        ${data.clientGstNo ? `<div style="margin-top:4px;">GST No: ${data.clientGstNo}</div>` : ""}
       </div>
     </div>
     <div style="text-align: center; margin-top: 10pt; font-size: 8.5pt; font-weight: normal; color: #111;">

@@ -57,6 +57,7 @@ function InvoicePageClient() {
             ...DEFAULT_DATA,
             ...loadedData,
             gstNo: loadedData?.gstNo ?? "",
+            clientGstNo: loadedData?.clientGstNo ?? "",
             hsnCode: loadedData?.hsnCode ?? "",
           });
         });
@@ -355,6 +356,7 @@ function InvoicePageClient() {
 
             <ClientDetailsForm
               clientAddress={data.clientAddress}
+              clientGstNo={data.clientGstNo}
               onChangeField={(field, val) => setField(field, val)}
             />
 

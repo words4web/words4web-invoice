@@ -60,6 +60,7 @@ function QuotationPageClient() {
             ...DEFAULT_DATA,
             ...loadedData,
             gstNo: loadedData?.gstNo ?? "",
+            clientGstNo: loadedData?.clientGstNo ?? "",
             hsnCode: loadedData?.hsnCode ?? "",
           });
         });
@@ -359,6 +360,7 @@ function QuotationPageClient() {
 
             <ClientDetailsForm
               clientAddress={data.clientAddress}
+              clientGstNo={data.clientGstNo}
               onChangeField={(field, val) => setField(field, val)}
             />
 

@@ -41,7 +41,11 @@ export interface BankDetailsFormProps {
 
 export interface ClientDetailsFormProps {
   clientAddress: string;
-  onChangeField: (field: "clientAddress", value: string) => void;
+  clientGstNo?: string;
+  onChangeField: (
+    field: "clientAddress" | "clientGstNo",
+    value: string,
+  ) => void;
 }
 
 export interface OwnerDetailsFormProps {
