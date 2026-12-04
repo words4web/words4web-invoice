@@ -82,9 +82,9 @@ export function buildInvoiceHtml(
 
       const descHtml = item.description.replace(/\n/g, "<br>");
       const waivedTag = isDiscounted
-        ? ` <span style="font-size: 7.5pt; color: #16a34a; font-style: italic; font-weight: 600; white-space: nowrap;">(Waived)</span>`
+        ? ` <span style="font-size: 9pt; color: #16a34a; font-style: italic; font-weight: 600; white-space: nowrap;">(Waived)</span>`
         : isSubtract
-          ? ` <span style="font-size: 7.5pt; color: #16a34a; font-style: italic; font-weight: 600; white-space: nowrap;">(Discount)</span>`
+          ? ` <span style="font-size: 9pt; color: #16a34a; font-style: italic; font-weight: 600; white-space: nowrap;">(Discount)</span>`
           : "";
 
       return `
@@ -158,11 +158,13 @@ export function buildInvoiceHtml(
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div class="address-col left-align">
         <div class="title">Billed By</div>
-        <div style="font-weight: bold; font-size: 10pt; color: #000; margin-bottom: 2pt;">${ownerName}</div>
+        <div style="font-weight: bold; font-size: 11.5pt; color: #000; margin-bottom: 2pt;">${ownerName}</div>
         <a class="website-link" href="${ownerWebsite}" target="_blank">${ownerWebsite}</a>
         <div class="content">${ownerAddressLines}</div>
         <div class="content" style="margin-top: 4px;">Email: ${ownerEmail}</div>
         <div class="content">Phone: ${ownerPhone}</div>
+        ${data.gstNo ? `<div class="content">GST No: ${data.gstNo}</div>` : ""}
+        ${data.hsnCode ? `<div class="content">SAC: ${data.hsnCode}</div>` : ""}
       </div>
       <div class="address-col right-align">
         <div class="title">Billed To</div>
@@ -170,7 +172,7 @@ export function buildInvoiceHtml(
         ${data.clientGstNo ? `<div style="margin-top:4px;">GST No: ${data.clientGstNo}</div>` : ""}
       </div>
     </div>
-    <div style="text-align: center; margin-top: 10pt; font-size: 8.5pt; font-weight: normal; color: #111;">
+    <div style="text-align: center; margin-top: 10pt; font-size: 10pt; font-weight: normal; color: #000;">
       Country of Supply: ${data.countryOfSupply || "India"}
     </div>
   </div>
@@ -207,15 +209,13 @@ export function buildInvoiceHtml(
         <tr><td>IFSC</td><td>${data.ifsc || COMPANY.ifsc}</td></tr>
         <tr><td>Account Type</td><td>${data.accountType || COMPANY.accountType}</td></tr>
         <tr><td>Bank</td><td>${data.bank || COMPANY.bank}</td></tr>
-        ${data.gstNo ? `<tr><td>GST No</td><td>${data.gstNo}</td></tr>` : ""}
-        ${data.hsnCode ? `<tr><td>SAC</td><td>${data.hsnCode}</td></tr>` : ""}
       </table>
       ${
         data.paypalId
           ? `
       <div style="margin-top: 12px; padding: 4px 8px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; display: flex; align-items: center; gap: 8px; width: 240px;">
         ${RAW_SVG_ICONS.paypal}
-        <span style="color: #111; font-weight: 600; word-break: break-all;">${data.paypalId}</span>
+        <span style="color: #000; font-weight: 600; word-break: break-all;">${data.paypalId}</span>
       </div>
       `
           : ""
@@ -235,12 +235,12 @@ export function buildInvoiceHtml(
           totals.months > 1
             ? `
         <tr>
-          <td style="color: #6b7280; font-size: 8pt;">MONTHLY TOTAL</td>
-          <td style="color: #4b5563; font-size: 8pt;">${totals.fmtMonthlyTotal} / mo</td>
+          <td style="color: #6b7280; font-size: 9.5pt;">MONTHLY TOTAL</td>
+          <td style="color: #4b5563; font-size: 9.5pt;">${totals.fmtMonthlyTotal} / mo</td>
         </tr>
         <tr>
-          <td style="color: #7A0000; font-size: 8pt; border-bottom: 1px dashed #e5e7eb; padding-bottom: 4px;">DURATION</td>
-          <td style="color: #7A0000; font-size: 8pt; border-bottom: 1px dashed #e5e7eb; padding-bottom: 4px;">${totals.months} Months (×${totals.months})</td>
+          <td style="color: #7A0000; font-size: 9.5pt; border-bottom: 1px dashed #e5e7eb; padding-bottom: 4px;">DURATION</td>
+          <td style="color: #7A0000; font-size: 9.5pt; border-bottom: 1px dashed #e5e7eb; padding-bottom: 4px;">${totals.months} Months (×${totals.months})</td>
         </tr>
         `
             : ""
@@ -283,7 +283,7 @@ export function buildInvoiceHtml(
   <!-- SIGNATORY -->
   <div class="signatory-section">
     <div class="signatory-box" style="height: auto; margin-bottom: 2pt; display: flex; flex-direction: column; align-items: center; width: 180pt;">
-      <div style="font-size: 8.5pt; font-weight: bold; color: #111; margin-bottom: 2pt; width: 100%; text-align: center;">For ${ownerName}</div>
+      <div style="font-size: 10pt; font-weight: bold; color: #000; margin-bottom: 2pt; width: 100%; text-align: center;">For ${ownerName}</div>
       <img src="${signatureBase64}" alt="Signature" style="height: 40pt; width: auto; display: block; margin-bottom: -4pt;" />
       <div class="signatory-label" style="width: 100%;">Authorised Signatory</div>
       <img src="${stampBase64}" alt="Stamp" style="height: 60pt; width: auto; display: block; margin-top: 4pt;" />
@@ -294,7 +294,7 @@ export function buildInvoiceHtml(
   <div class="terms-section">
     <div class="terms-title">TERMS AND CONDITIONS</div>
     <div class="terms-content">${termsLines}</div>
-    <div class="enquiry-note">For any enquiry, reach out via email to <a href="mailto:${ownerEmail}" style="color: #111; text-decoration: none;">${ownerEmail}</a>, call to <a href="tel:${ownerPhone}" style="color: #111; text-decoration: none;">${ownerPhone}</a></div>
+    <div class="enquiry-note">For any enquiry, reach out via email to <a href="mailto:${ownerEmail}" style="color: #000; text-decoration: none;">${ownerEmail}</a>, call to <a href="tel:${ownerPhone}" style="color: #000; text-decoration: none;">${ownerPhone}</a></div>
   </div>
 
   <!-- FIXED FOOTER -->

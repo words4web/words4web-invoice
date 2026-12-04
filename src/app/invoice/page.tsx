@@ -325,6 +325,8 @@ function InvoicePageClient() {
               ownerPhone={data.ownerPhone || ""}
               ownerEmail={data.ownerEmail || ""}
               ownerWebsite={data.ownerWebsite || COMPANY.website}
+              gstNo={data.gstNo}
+              hsnCode={data.hsnCode}
               onChangeField={(field, val) => setField(field, val)}
             />
 
@@ -444,8 +446,6 @@ function InvoicePageClient() {
               upiId={data.upiId}
               qrCode={data.qrCode}
               paypalId={data.paypalId}
-              gstNo={data.gstNo}
-              hsnCode={data.hsnCode}
               showBankDetails={data.showBankDetails !== false}
               onToggleBankDetails={(show) => setField("showBankDetails", show)}
               accentColor="#7A0000"
@@ -514,10 +514,10 @@ function InvoicePageClient() {
               minHeight: "1123px",
               background: "#fff",
               boxShadow: "0 4px 32px rgba(0,0,0,0.12)",
-              padding: "45px 53px",
+              padding: "30px 36px",
               fontFamily: "'Open Sans', Arial, Helvetica, sans-serif",
-              fontWeight: 300,
-              fontSize: "9.5pt",
+              fontWeight: 600,
+              fontSize: "11pt",
               color: "#111",
               flexShrink: 0,
             }}>

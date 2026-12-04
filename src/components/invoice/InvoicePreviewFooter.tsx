@@ -7,12 +7,12 @@ export function InvoicePreviewFooter({ data }: InvoicePreviewProps) {
   const ownerEmail = data.ownerEmail || COMPANY.email;
 
   return (
-    <div style={{ marginTop: "16px", fontSize: "9pt" }}>
+    <div style={{ marginTop: "16px", fontSize: "10.5pt" }}>
       {/* TERMS AND CONDITIONS */}
       <div
         style={{
           marginTop: "20px",
-          fontSize: "8pt",
+          fontSize: "9.5pt",
           borderTop: "2px solid #000",
           paddingTop: "10px",
           lineHeight: "1.45",
@@ -20,26 +20,26 @@ export function InvoicePreviewFooter({ data }: InvoicePreviewProps) {
         <div
           style={{
             fontWeight: "bold",
-            fontSize: "8.5pt",
+            fontSize: "10pt",
             marginBottom: "4px",
             textTransform: "uppercase",
           }}>
           TERMS AND CONDITIONS
         </div>
-        <div style={{ whiteSpace: "pre-wrap", color: "#444" }}>
+        <div style={{ whiteSpace: "pre-wrap", color: "#000" }}>
           {data.termsAndConditions}
         </div>
-        <div style={{ marginTop: "6px", color: "#111" }}>
+        <div style={{ marginTop: "6px", color: "#000" }}>
           For any enquiry, reach out via email to{" "}
           <a
             href={`mailto:${ownerEmail}`}
-            style={{ color: "#111", textDecoration: "none" }}>
+            style={{ color: "#000", textDecoration: "none" }}>
             {ownerEmail}
           </a>
           , call to{" "}
           <a
             href={`tel:${ownerPhone}`}
-            style={{ color: "#111", textDecoration: "none" }}>
+            style={{ color: "#000", textDecoration: "none" }}>
             {ownerPhone}
           </a>
         </div>
@@ -53,8 +53,8 @@ export function InvoicePreviewFooter({ data }: InvoicePreviewProps) {
           alignItems: "flex-start",
           marginTop: "10px",
           paddingTop: "15px",
-          fontSize: "7.5pt",
-          color: "#555",
+          fontSize: "9pt",
+          color: "#000",
         }}>
         {/* Phone */}
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -94,7 +94,7 @@ export function InvoicePreviewFooter({ data }: InvoicePreviewProps) {
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              color: "#555",
+              color: "#000",
               textDecoration: "none",
               fontWeight: "600",
             }}>

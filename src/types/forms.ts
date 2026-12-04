@@ -18,8 +18,6 @@ export interface BankDetailsFormProps {
   upiId: string;
   qrCode?: string;
   paypalId?: string;
-  gstNo?: string;
-  hsnCode?: string;
   showBankDetails?: boolean;
   onToggleBankDetails?: (show: boolean) => void;
   accentColor?: string;
@@ -32,9 +30,7 @@ export interface BankDetailsFormProps {
       | "accountType"
       | "upiId"
       | "qrCode"
-      | "paypalId"
-      | "gstNo"
-      | "hsnCode",
+      | "paypalId",
     value: string,
   ) => void;
 }
@@ -54,13 +50,17 @@ export interface OwnerDetailsFormProps {
   ownerPhone: string;
   ownerEmail: string;
   ownerWebsite: string;
+  gstNo?: string;
+  hsnCode?: string;
   onChangeField: (
     field:
       | "ownerName"
       | "ownerAddress"
       | "ownerPhone"
       | "ownerEmail"
-      | "ownerWebsite",
+      | "ownerWebsite"
+      | "gstNo"
+      | "hsnCode",
     value: string,
   ) => void;
 }

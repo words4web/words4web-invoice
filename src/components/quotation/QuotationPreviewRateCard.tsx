@@ -63,7 +63,7 @@ export function QuotationPreviewRateCard({
       <div
         style={{
           fontFamily: "'Montserrat', sans-serif",
-          fontSize: "9.5pt",
+          fontSize: "11pt",
           fontWeight: 700,
           color: "#8C52FF",
           letterSpacing: "0.5px",
@@ -83,8 +83,8 @@ export function QuotationPreviewRateCard({
       {rateCardNote && (
         <div
           style={{
-            fontSize: "8pt",
-            color: "#444",
+            fontSize: "9.5pt",
+            color: "#000",
             whiteSpace: "pre-wrap",
             wordBreak: "break-word",
             overflowWrap: "anywhere",
@@ -108,7 +108,7 @@ export function QuotationPreviewRateCard({
             width: "100%",
             tableLayout: "fixed",
             borderCollapse: "collapse",
-            fontSize: "8.5pt",
+            fontSize: "10pt",
           }}>
           <thead>
             <tr
@@ -122,8 +122,8 @@ export function QuotationPreviewRateCard({
                   padding: "5px 8px",
                   textAlign: "left",
                   fontWeight: "bold",
-                  color: "#333",
-                  fontSize: "8pt",
+                  color: "#000",
+                  fontSize: "9.5pt",
                 }}>
                 PARTICULARS / SCOPE ITEM
               </th>
@@ -133,9 +133,9 @@ export function QuotationPreviewRateCard({
                   padding: "5px 8px",
                   textAlign: "right",
                   fontWeight: "bold",
-                  color: "#333",
+                  color: "#000",
                   width: "140px",
-                  fontSize: "8pt",
+                  fontSize: "9.5pt",
                 }}>
                 RATE ({symbol})
               </th>
@@ -166,7 +166,7 @@ export function QuotationPreviewRateCard({
                     padding: "5px 8px",
                     textAlign: "right",
                     fontWeight: 600,
-                    color: "#111",
+                    color: "#000",
                     width: "140px",
                     wordBreak: "break-word",
                     overflowWrap: "anywhere",

@@ -25,7 +25,7 @@ export function QuotationPreviewHeader({ data }: QuotationPreviewProps) {
         </div>
         <table
           style={{
-            fontSize: "9.5pt",
+            fontSize: "11pt",
             borderCollapse: "collapse",
           }}>
           <tbody>
@@ -37,7 +37,7 @@ export function QuotationPreviewHeader({ data }: QuotationPreviewProps) {
                   padding: "0 0",
                   lineHeight: "1.5",
                   textAlign: "left",
-                  color: "#555",
+                  color: "#000",
                   width: "110px",
                 }}>
                 Quotation No
@@ -45,7 +45,7 @@ export function QuotationPreviewHeader({ data }: QuotationPreviewProps) {
               <td
                 style={{
                   fontFamily: "monospace",
-                  fontWeight: 300,
+                  fontWeight: 600,
                   padding: "1px 6px",
                   width: "140px",
                   color: "#000",
@@ -61,14 +61,14 @@ export function QuotationPreviewHeader({ data }: QuotationPreviewProps) {
                   padding: "0 0",
                   lineHeight: "1.5",
                   textAlign: "left",
-                  color: "#555",
+                  color: "#000",
                 }}>
                 Quotation Date
               </td>
               <td
                 style={{
                   fontFamily: "monospace",
-                  fontWeight: 300,
+                  fontWeight: 600,
                   padding: "1px 6px",
                   color: "#000",
                 }}>
@@ -83,14 +83,14 @@ export function QuotationPreviewHeader({ data }: QuotationPreviewProps) {
                   padding: "0 0",
                   lineHeight: "1.5",
                   textAlign: "left",
-                  color: "#555",
+                  color: "#000",
                 }}>
                 Valid Till Date
               </td>
               <td
                 style={{
                   fontFamily: "monospace",
-                  fontWeight: 300,
+                  fontWeight: 600,
                   padding: "1px 6px",
                   color: "#000",
                 }}>

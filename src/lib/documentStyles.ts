@@ -3,11 +3,11 @@
  * Controls @page size, font, table layout, and print-color-adjust.
  */
 export const DOCUMENT_CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Open+Sans:wght@300;400;650;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&family=Open+Sans:wght@300;400;500;650;700&display=swap');
 
   @page {
     size: A4 portrait;
-    margin: 12mm 14mm;
+    margin: 8mm 10mm;
   }
 
   *, *::before, *::after {
@@ -18,9 +18,9 @@ export const DOCUMENT_CSS = `
 
   html, body {
     font-family: 'Open Sans', Arial, Helvetica, sans-serif;
-    font-size: 9pt;
-    font-weight: 300;
-    color: #111;
+    font-size: 10.5pt;
+    font-weight: 500;
+    color: #000;
     background: #fff;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -64,7 +64,7 @@ export const DOCUMENT_CSS = `
 
   .doc-meta table {
     border-collapse: collapse;
-    font-size: 9pt;
+    font-size: 10.5pt;
     margin-top: 0;
   }
 
@@ -72,14 +72,14 @@ export const DOCUMENT_CSS = `
     padding: 0;
     vertical-align: middle;
     border: none;
-    font-weight: 300;
+    font-weight: 500;
     line-height: 1.5;
   }
 
   .doc-meta tr td:first-child {
     font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    color: #555;
+    font-weight: 500;
+    color: #000;
     text-align: left;
     width: 90pt;
     background: transparent;
@@ -89,7 +89,7 @@ export const DOCUMENT_CSS = `
     text-align: left;
     width: 120pt;
     font-family: monospace;
-    font-size: 9.5pt;
+    font-size: 11pt;
     color: #000;
     padding-left: 6pt;
   }
@@ -105,7 +105,7 @@ export const DOCUMENT_CSS = `
   }
 
   .address-col {
-    font-size: 8.5pt;
+    font-size: 10pt;
     line-height: 1.45;
   }
 
@@ -122,14 +122,14 @@ export const DOCUMENT_CSS = `
   .address-col .title {
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
-    font-size: 9pt;
-    color: #111;
+    font-size: 10.5pt;
+    color: #000;
     margin-bottom: 4pt;
     text-transform: uppercase;
   }
 
   .address-col .website-link {
-    color: #111;
+    color: #000;
     text-decoration: none;
     display: block;
     margin-bottom: 4pt;
@@ -137,14 +137,14 @@ export const DOCUMENT_CSS = `
 
   .address-col .content {
     white-space: pre-wrap;
-    color: #333;
-    font-weight: 300;
+    color: #000;
+    font-weight: 500;
   }
 
   .country-supply {
     margin-top: 6pt;
     font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
+    font-weight: 500;
     color: #000;
   }
 
@@ -153,7 +153,7 @@ export const DOCUMENT_CSS = `
     width: 100%;
     border-collapse: collapse;
     margin-bottom: 30pt;
-    font-size: 9pt;
+    font-size: 10.5pt;
   }
 
   .items-table th {
@@ -162,7 +162,7 @@ export const DOCUMENT_CSS = `
     padding: 6pt 4pt;
     text-align: center;
     font-weight: 700;
-    font-size: 8.5pt;
+    font-size: 10pt;
     background: #7A0000;
     color: #fff;
   }
@@ -209,8 +209,8 @@ export const DOCUMENT_CSS = `
     border: 1px solid #000;
     padding: 6pt 6pt;
     vertical-align: middle;
-    font-weight: normal;
-    color: #111;
+    font-weight: 500;
+    color: #000;
   }
 
   .items-table td.desc-cell {
@@ -240,14 +240,14 @@ export const DOCUMENT_CSS = `
 
   .summary-bank {
     width: 38%;
-    font-size: 8pt;
+    font-size: 9.5pt;
   }
 
   .summary-bank .title {
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
-    font-size: 8.5pt;
-    color: #111;
+    font-size: 10pt;
+    color: #000;
     margin-bottom: 6pt;
     text-transform: uppercase;
   }
@@ -259,15 +259,15 @@ export const DOCUMENT_CSS = `
 
   .bank-table td {
     padding: 2.5pt 0;
-    font-size: 8pt;
+    font-size: 9.5pt;
     border: none !important;
-    font-weight: 300;
+    font-weight: 500;
   }
 
   .bank-table tr td:first-child {
     font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    color: #555;
+    font-weight: 500;
+    color: #000;
     width: 75pt;
   }
 
@@ -288,15 +288,15 @@ export const DOCUMENT_CSS = `
   .totals-table td {
     padding: 4pt 0;
     border: none;
-    font-size: 8.5pt;
-    font-weight: 300;
+    font-size: 10pt;
+    font-weight: 500;
   }
 
   .totals-table tr td:first-child {
     font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
+    font-weight: 500;
     text-align: left;
-    color: #555;
+    color: #000;
     white-space: nowrap;
     padding-right: 10pt;
   }
@@ -306,14 +306,14 @@ export const DOCUMENT_CSS = `
     width: auto;
     white-space: nowrap;
     font-weight: bold;
-    color: #111;
+    color: #000;
   }
 
   .totals-table tr.total-row td {
     border: none;
     border-top: 1px solid #111;
-    color: #111;
-    font-size: 10pt;
+    color: #000;
+    font-size: 11.5pt;
     padding: 6pt 0;
   }
 
@@ -328,8 +328,8 @@ export const DOCUMENT_CSS = `
   .upi-title {
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
-    font-size: 8pt;
-    color: #111;
+    font-size: 9.5pt;
+    color: #000;
     margin-bottom: 2pt;
     text-transform: uppercase;
   }
@@ -353,14 +353,14 @@ export const DOCUMENT_CSS = `
 
   .upi-id {
     font-weight: bold;
-    font-size: 7.5pt;
+    font-size: 9pt;
     color: #000;
     margin-top: 1pt;
   }
 
   .upi-note {
     font-size: 6.5pt;
-    color: #666;
+    color: #000;
     line-height: 1.25;
     margin-top: 3pt;
     max-width: 120pt;
@@ -382,9 +382,9 @@ export const DOCUMENT_CSS = `
 
   .signatory-label {
     font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    font-size: 8.5pt;
-    color: #333;
+    font-weight: 500;
+    font-size: 10pt;
+    color: #000;
     border-top: 1px solid #333;
     padding-top: 4pt;
     width: 180pt;
@@ -394,7 +394,7 @@ export const DOCUMENT_CSS = `
   /* ── Terms Section ── */
   .terms-section {
     margin-top: 18pt;
-    font-size: 8pt;
+    font-size: 9.5pt;
     line-height: 1.45;
     border-top: 2px solid #000;
     padding-top: 8pt;
@@ -403,16 +403,16 @@ export const DOCUMENT_CSS = `
   .terms-title {
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
-    font-size: 8.5pt;
-    color: #111;
+    font-size: 10pt;
+    color: #000;
     margin-bottom: 4pt;
     text-transform: uppercase;
   }
 
   .terms-content {
     white-space: pre-wrap;
-    color: #444;
-    font-weight: 300;
+    color: #000;
+    font-weight: 500;
   }
 
   .enquiry-note {
@@ -427,8 +427,8 @@ export const DOCUMENT_CSS = `
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    font-size: 7.5pt;
-    color: #555;
+    font-size: 9pt;
+    color: #000;
   }
 
   .footer-col {
@@ -464,7 +464,7 @@ export const DOCUMENT_CSS = `
 
   .footer-text {
     line-height: 1.35;
-    font-weight: 600;
-    color: #555;
+    font-weight: 500;
+    color: #000;
   }
 `;

@@ -13,7 +13,7 @@ export function InvoicePreviewClient({ data }: InvoicePreviewProps) {
       style={{
         margin: "16px 0",
         padding: "12px 0 8px",
-        fontSize: "9pt",
+        fontSize: "10.5pt",
         lineHeight: "1.45",
         borderBottom: "2px solid #000",
       }}>
@@ -27,7 +27,7 @@ export function InvoicePreviewClient({ data }: InvoicePreviewProps) {
           <div
             style={{
               fontWeight: "bold",
-              fontSize: "9.5pt",
+              fontSize: "11pt",
               marginBottom: "4px",
               textTransform: "uppercase",
             }}>
@@ -36,7 +36,7 @@ export function InvoicePreviewClient({ data }: InvoicePreviewProps) {
           <div
             style={{
               fontWeight: "bold",
-              fontSize: "9.5pt",
+              fontSize: "11pt",
               color: "#000",
               marginBottom: "2px",
             }}>
@@ -46,26 +46,32 @@ export function InvoicePreviewClient({ data }: InvoicePreviewProps) {
             href={ownerWebsite}
             target="_blank"
             style={{
-              color: "#111",
+              color: "#000",
               textDecoration: "none",
               display: "block",
               marginBottom: "4px",
             }}>
             {ownerWebsite}
           </a>
-          <div style={{ whiteSpace: "pre-wrap", color: "#333" }}>
+          <div style={{ whiteSpace: "pre-wrap", color: "#000" }}>
             {ownerAddress}
           </div>
-          <div style={{ marginTop: "4px", color: "#333" }}>
+          <div style={{ marginTop: "4px", color: "#000" }}>
             Email: {ownerEmail}
           </div>
-          <div style={{ color: "#333" }}>Phone: {ownerPhone}</div>
+          <div style={{ color: "#000" }}>Phone: {ownerPhone}</div>
+          {data?.gstNo && (
+            <div style={{ color: "#000" }}>GST No: {data.gstNo}</div>
+          )}
+          {data?.hsnCode && (
+            <div style={{ color: "#000" }}>SAC: {data.hsnCode}</div>
+          )}
         </div>
         <div style={{ textAlign: "left" }}>
           <div
             style={{
               fontWeight: "bold",
-              fontSize: "9.5pt",
+              fontSize: "11pt",
               marginBottom: "4px",
               textTransform: "uppercase",
             }}>
@@ -74,12 +80,12 @@ export function InvoicePreviewClient({ data }: InvoicePreviewProps) {
           <div
             style={{
               whiteSpace: "pre-wrap",
-              color: "#111",
+              color: "#000",
             }}>
             {data?.clientAddress || "—"}
           </div>
           {data?.clientGstNo && (
-            <div style={{ marginTop: "4px", color: "#111" }}>
+            <div style={{ marginTop: "4px", color: "#000" }}>
               GST No: {data.clientGstNo}
             </div>
           )}
@@ -89,8 +95,8 @@ export function InvoicePreviewClient({ data }: InvoicePreviewProps) {
         style={{
           textAlign: "center",
           marginTop: "12px",
-          color: "#111",
-          fontWeight: "normal",
+          color: "#000",
+          fontWeight: 500,
         }}>
         Country of Supply: {data?.countryOfSupply || "India"}
       </div>

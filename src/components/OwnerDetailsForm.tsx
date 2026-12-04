@@ -7,6 +7,8 @@ export function OwnerDetailsForm({
   ownerPhone,
   ownerEmail,
   ownerWebsite,
+  gstNo = "",
+  hsnCode = "",
   onChangeField,
 }: OwnerDetailsFormProps) {
   return (
@@ -47,6 +49,18 @@ export function OwnerDetailsForm({
           placeholder="https://words4web.com"
           value={ownerWebsite}
           onChange={(val) => onChangeField("ownerWebsite", val)}
+        />
+        <FormInput
+          label="GST Number"
+          placeholder="e.g. 27ABCDE1234F1Z5"
+          value={gstNo}
+          onChange={(val) => onChangeField("gstNo", val)}
+        />
+        <FormInput
+          label="SAC"
+          placeholder="e.g. 998314"
+          value={hsnCode}
+          onChange={(val) => onChangeField("hsnCode", val)}
         />
       </div>
     </section>

@@ -7,12 +7,12 @@ export function QuotationPreviewFooter({ data }: QuotationPreviewProps) {
   const ownerEmail = data.ownerEmail || COMPANY.email;
 
   return (
-    <div style={{ marginTop: "16px", fontSize: "9pt" }}>
+    <div style={{ marginTop: "16px", fontSize: "10.5pt" }}>
       {/* ADDITIONAL NOTES */}
       <div
         style={{
           marginTop: "20px",
-          fontSize: "8pt",
+          fontSize: "9.5pt",
           borderTop: "2px solid #000",
           paddingTop: "10px",
           lineHeight: "1.45",
@@ -20,27 +20,27 @@ export function QuotationPreviewFooter({ data }: QuotationPreviewProps) {
         <div
           style={{
             fontWeight: "bold",
-            fontSize: "8.5pt",
-            color: "#111",
+            fontSize: "10pt",
+            color: "#000",
             marginBottom: "4px",
             textTransform: "uppercase",
           }}>
           ADDITIONAL NOTES
         </div>
-        <div style={{ whiteSpace: "pre-wrap", color: "#444" }}>
+        <div style={{ whiteSpace: "pre-wrap", color: "#000" }}>
           {data.additionalNotes}
         </div>
-        <div style={{ marginTop: "6px", color: "#111" }}>
+        <div style={{ marginTop: "6px", color: "#000" }}>
           For any enquiry, reach out via email to{" "}
           <a
             href={`mailto:${ownerEmail}`}
-            style={{ color: "#111", textDecoration: "none" }}>
+            style={{ color: "#000", textDecoration: "none" }}>
             {ownerEmail}
           </a>
           , call to{" "}
           <a
             href={`tel:${ownerPhone}`}
-            style={{ color: "#111", textDecoration: "none" }}>
+            style={{ color: "#000", textDecoration: "none" }}>
             {ownerPhone}
           </a>
         </div>
@@ -54,8 +54,8 @@ export function QuotationPreviewFooter({ data }: QuotationPreviewProps) {
           alignItems: "flex-start",
           marginTop: "30px",
           paddingTop: "15px",
-          fontSize: "7.5pt",
-          color: "#555",
+          fontSize: "9pt",
+          color: "#000",
         }}>
         {/* Phone */}
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -95,7 +95,7 @@ export function QuotationPreviewFooter({ data }: QuotationPreviewProps) {
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              color: "#555",
+              color: "#000",
               textDecoration: "none",
               fontWeight: "600",
             }}>

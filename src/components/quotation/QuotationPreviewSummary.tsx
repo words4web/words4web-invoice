@@ -12,7 +12,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
   const stampPath = data?.currency === "INR" ? "/stamp.png" : "/uk_stamp.png";
 
   return (
-    <div style={{ marginTop: "16px", fontSize: "9pt" }}>
+    <div style={{ marginTop: "16px", fontSize: "10.5pt" }}>
       {/* SUMMARY SECTION */}
       <div
         style={{
@@ -28,8 +28,8 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
             <div
               style={{
                 fontWeight: "bold",
-                fontSize: "9pt",
-                color: "#111",
+                fontSize: "10.5pt",
+                color: "#000",
                 marginBottom: "6px",
                 textTransform: "uppercase",
               }}>
@@ -39,7 +39,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
               style={{
                 width: "100%",
                 borderCollapse: "collapse",
-                fontSize: "8.5pt",
+                fontSize: "10pt",
               }}>
               <tbody>
                 <tr>
@@ -47,7 +47,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                     style={{
                       padding: "3px 0",
                       fontWeight: "bold",
-                      color: "#555",
+                      color: "#000",
                       width: "100px",
                     }}>
                     Account Name
@@ -61,7 +61,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                     style={{
                       padding: "3px 0",
                       fontWeight: "bold",
-                      color: "#555",
+                      color: "#000",
                     }}>
                     Account Number
                   </td>
@@ -74,7 +74,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                     style={{
                       padding: "3px 0",
                       fontWeight: "bold",
-                      color: "#555",
+                      color: "#000",
                     }}>
                     IFSC
                   </td>
@@ -87,7 +87,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                     style={{
                       padding: "3px 0",
                       fontWeight: "bold",
-                      color: "#555",
+                      color: "#000",
                     }}>
                     Account Type
                   </td>
@@ -100,7 +100,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                     style={{
                       padding: "3px 0",
                       fontWeight: "bold",
-                      color: "#555",
+                      color: "#000",
                     }}>
                     Bank
                   </td>
@@ -108,36 +108,6 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                     {data.bank || COMPANY.bank}
                   </td>
                 </tr>
-                {data.gstNo && (
-                  <tr>
-                    <td
-                      style={{
-                        padding: "3px 0",
-                        fontWeight: "bold",
-                        color: "#555",
-                      }}>
-                      GST No
-                    </td>
-                    <td style={{ padding: "3px 0", color: "#000" }}>
-                      {data.gstNo}
-                    </td>
-                  </tr>
-                )}
-                {data.hsnCode && (
-                  <tr>
-                    <td
-                      style={{
-                        padding: "3px 0",
-                        fontWeight: "bold",
-                        color: "#555",
-                      }}>
-                      SAC
-                    </td>
-                    <td style={{ padding: "3px 0", color: "#000" }}>
-                      {data.hsnCode}
-                    </td>
-                  </tr>
-                )}
               </tbody>
             </table>
             {data.paypalId && (
@@ -158,7 +128,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                 />
                 <span
                   style={{
-                    color: "#111",
+                    color: "#000",
                     fontWeight: "600",
                     wordBreak: "break-all",
                   }}>
@@ -182,8 +152,8 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
           <div
             style={{
               fontWeight: "bold",
-              fontSize: "8.5pt",
-              color: "#111",
+              fontSize: "10pt",
+              color: "#000",
               marginBottom: "2px",
               textTransform: "uppercase",
             }}>
@@ -192,7 +162,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
           <div
             style={{
               fontSize: "6.5pt",
-              color: "#666",
+              color: "#000",
               lineHeight: "1.25",
               marginBottom: "4px",
               maxWidth: "150px",
@@ -222,8 +192,8 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
             ) : (
               <span
                 style={{
-                  fontSize: "7.5pt",
-                  color: "#999",
+                  fontSize: "9pt",
+                  color: "#000",
                   fontWeight: "bold",
                   textTransform: "uppercase",
                 }}>
@@ -231,7 +201,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
               </span>
             )}
           </div>
-          <div style={{ fontWeight: "bold", fontSize: "8pt", color: "#000" }}>
+          <div style={{ fontWeight: "bold", fontSize: "9.5pt", color: "#000" }}>
             {data.upiId || COMPANY.upiId}
           </div>
         </div>
@@ -258,7 +228,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                           fontWeight: "bold",
                           textAlign: "left",
                           color: "#6b7280",
-                          fontSize: "8pt",
+                          fontSize: "9.5pt",
                           whiteSpace: "nowrap",
                         }}>
                         MONTHLY TOTAL
@@ -270,7 +240,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                           whiteSpace: "nowrap",
                           fontWeight: "bold",
                           color: "#4b5563",
-                          fontSize: "8pt",
+                          fontSize: "9.5pt",
                         }}>
                         {totals.fmtMonthlyTotal} / mo
                       </td>
@@ -282,7 +252,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                           fontWeight: "bold",
                           textAlign: "left",
                           color: "#8C52FF",
-                          fontSize: "8pt",
+                          fontSize: "9.5pt",
                           whiteSpace: "nowrap",
                           borderBottom: "1px dashed #e5e7eb",
                         }}>
@@ -295,7 +265,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                           whiteSpace: "nowrap",
                           fontWeight: "bold",
                           color: "#8C52FF",
-                          fontSize: "8pt",
+                          fontSize: "9.5pt",
                           borderBottom: "1px dashed #e5e7eb",
                         }}>
                         {totals.months} Months (×{totals.months})
@@ -310,8 +280,8 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                         totals.months > 1 ? "6px 12px 4px 0" : "4px 12px 4px 0",
                       fontWeight: "bold",
                       textAlign: "left",
-                      color: "#555",
-                      fontSize: "8.5pt",
+                      color: "#000",
+                      fontSize: "10pt",
                       whiteSpace: "nowrap",
                     }}>
                     {totals.months > 1
@@ -324,8 +294,8 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                       textAlign: "right",
                       whiteSpace: "nowrap",
                       fontWeight: "bold",
-                      color: "#111",
-                      fontSize: "8.5pt",
+                      color: "#000",
+                      fontSize: "10pt",
                     }}>
                     {totals.fmtSubtotal}
                   </td>
@@ -339,8 +309,8 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                           padding: "4px 12px 2px 0",
                           fontWeight: "bold",
                           textAlign: "left",
-                          color: "#555",
-                          fontSize: "8.5pt",
+                          color: "#000",
+                          fontSize: "10pt",
                           whiteSpace: "nowrap",
                         }}>
                         CGST
@@ -351,8 +321,8 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                           textAlign: "right",
                           whiteSpace: "nowrap",
                           fontWeight: "bold",
-                          color: "#111",
-                          fontSize: "8.5pt",
+                          color: "#000",
+                          fontSize: "10pt",
                         }}>
                         {totals.fmtCgst}
                       </td>
@@ -363,8 +333,8 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                           padding: "2px 12px 4px 0",
                           fontWeight: "bold",
                           textAlign: "left",
-                          color: "#555",
-                          fontSize: "8.5pt",
+                          color: "#000",
+                          fontSize: "10pt",
                           whiteSpace: "nowrap",
                         }}>
                         SGST
@@ -375,8 +345,8 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                           textAlign: "right",
                           whiteSpace: "nowrap",
                           fontWeight: "bold",
-                          color: "#111",
-                          fontSize: "8.5pt",
+                          color: "#000",
+                          fontSize: "10pt",
                         }}>
                         {totals.fmtSgst}
                       </td>
@@ -389,8 +359,8 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                         padding: "4px 12px 4px 0",
                         fontWeight: "bold",
                         textAlign: "left",
-                        color: "#555",
-                        fontSize: "8.5pt",
+                        color: "#000",
+                        fontSize: "10pt",
                         whiteSpace: "nowrap",
                       }}>
                       {data.currency === "MYR"
@@ -407,20 +377,20 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                         textAlign: "right",
                         whiteSpace: "nowrap",
                         fontWeight: "bold",
-                        color: "#111",
-                        fontSize: "8.5pt",
+                        color: "#000",
+                        fontSize: "10pt",
                       }}>
                       {totals.fmtVatWithSym}
                     </td>
                   </tr>
                 )}
-                <tr style={{ color: "#111" }}>
+                <tr style={{ color: "#000" }}>
                   <td
                     style={{
                       padding: "6px 12px 6px 0",
                       fontWeight: "bold",
                       textAlign: "left",
-                      fontSize: "10pt",
+                      fontSize: "11.5pt",
                       whiteSpace: "nowrap",
                       borderTop: "1px solid #111",
                     }}>
@@ -432,7 +402,7 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
                       textAlign: "right",
                       whiteSpace: "nowrap",
                       fontWeight: "bold",
-                      fontSize: "10pt",
+                      fontSize: "11.5pt",
                       borderTop: "1px solid #111",
                     }}>
                     {totals.fmtTotal}
@@ -462,9 +432,9 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
           }}>
           <div
             style={{
-              fontSize: "8.5pt",
+              fontSize: "10pt",
               fontWeight: "bold",
-              color: "#111",
+              color: "#000",
               marginBottom: "2px",
               width: "100%",
               textAlign: "center",
@@ -484,8 +454,8 @@ export function QuotationPreviewSummary({ data }: QuotationPreviewProps) {
           />
           <div
             style={{
-              fontSize: "8pt",
-              color: "#333",
+              fontSize: "9.5pt",
+              color: "#000",
               borderTop: "1px solid #333",
               paddingTop: "4px",
               width: "100%",

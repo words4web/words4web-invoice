@@ -10,8 +10,6 @@ export function BankDetailsForm({
   upiId,
   qrCode,
   paypalId = "",
-  gstNo = "",
-  hsnCode = "",
   showBankDetails = true,
   onToggleBankDetails,
   accentColor = "#7A0000",
@@ -64,18 +62,6 @@ export function BankDetailsForm({
           placeholder="e.g. payments@words4web.com"
           value={paypalId}
           onChange={(val) => onChangeField("paypalId", val)}
-        />
-        <FormInput
-          label="GST Number"
-          placeholder="e.g. 27ABCDE1234F1Z5"
-          value={gstNo}
-          onChange={(val) => onChangeField("gstNo", val)}
-        />
-        <FormInput
-          label="SAC"
-          placeholder="e.g. 998314"
-          value={hsnCode}
-          onChange={(val) => onChangeField("hsnCode", val)}
         />
         {/*
         <div>

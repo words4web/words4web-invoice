@@ -3,7 +3,7 @@ import { FormInputProps, FormTextareaProps } from "@/types/forms";
 const labelCls =
   "block text-xs font-semibold text-gray-500 uppercase mb-1 tracking-wide";
 const inputCls =
-  "w-full border border-gray-200 rounded px-2.5 py-1.5 text-sm focus:outline-none focus:border-blue-500 bg-white text-gray-900 placeholder-gray-400";
+  "w-full border border-gray-200 rounded px-2.5 py-1.5 text-sm focus:outline-none focus:border-blue-500 bg-white text-black font-medium placeholder-gray-400";
 
 export function FormInput({
   label,
