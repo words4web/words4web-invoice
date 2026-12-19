@@ -31,8 +31,14 @@ export function GeneratorHeader({
         {onSave && (
           <button
             onClick={onSave}
-            className="shrink-0 px-3 sm:px-4 py-2 border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-gray-700 text-sm font-bold rounded-lg transition-colors cursor-pointer flex items-center gap-1">
-            {saveStatus === "saved" ? (
+            disabled={saveStatus === "saving"}
+            className="shrink-0 px-3 sm:px-4 py-2 border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 disabled:opacity-60 disabled:cursor-not-allowed text-gray-700 text-sm font-bold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5">
+            {saveStatus === "saving" ? (
+              <>
+                <span className="h-3.5 w-3.5 rounded-full border-2 border-gray-300 border-t-purple-700 animate-spin" />
+                <span>Saving...</span>
+              </>
+            ) : saveStatus === "saved" ? (
               <>
                 <span className="text-green-600">✓</span>
                 <span>Saved</span>

@@ -20,7 +20,9 @@ import { InvoiceItemRowForm } from "@/components/invoice/InvoiceItemRowForm";
 import { useDocumentEditor } from "@/hooks/useDocumentEditor";
 import { MobileTabBar } from "@/components/MobileTabBar";
 import { Tab } from "@/types/forms";
-import { getDocumentById, saveDocument } from "@/utils/storage";
+import { getDocumentById } from "@/services/documentService";
+import { useSaveDocumentMutation } from "@/hooks/useDocuments";
+import { useToast } from "@/components/ToastProvider";
 
 import { DEFAULT_DATA } from "@/data/invoice";
 
@@ -49,50 +51,64 @@ function InvoicePageClient() {
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id");
     if (id) {
-      const doc = getDocumentById(id);
-      if (doc && doc.type === "invoice") {
-        requestAnimationFrame(() => {
-          const loadedData = doc.data as InvoiceData;
-          setData({
-            ...DEFAULT_DATA,
-            ...loadedData,
-            gstNo: loadedData?.gstNo ?? "",
-            clientGstNo: loadedData?.clientGstNo ?? "",
-            hsnCode: loadedData?.hsnCode ?? "",
-          });
+      let active = true;
+      getDocumentById(id).then((doc) => {
+        if (!active || !doc || doc.type !== "invoice") return;
+        const loadedData = doc.data as InvoiceData;
+        setData({
+          ...DEFAULT_DATA,
+          ...loadedData,
+          id: doc.id,
+          gstNo: loadedData?.gstNo ?? "",
+          clientGstNo: loadedData?.clientGstNo ?? "",
+          hsnCode: loadedData?.hsnCode ?? "",
         });
-      }
+      });
+      return () => {
+        active = false;
+      };
     }
   }, [setData]);
 
-  const handleSave = () => {
+  const { showToast } = useToast();
+  const saveMutation = useSaveDocumentMutation();
+  const handleSave = async () => {
+    const isUpdate = Boolean(data?.id);
     const totals = calcInvoiceTotals(data?.items, data?.currency);
-    const numericTotal = totals.total;
 
-    const docId = data?.id || crypto.randomUUID();
-    const updatedData = { ...data, id: docId };
+    try {
+      const saved = await saveMutation.mutateAsync({
+        id: data?.id || "",
+        type: "invoice",
+        number: data?.invoiceNo || "Untitled Invoice",
+        clientAddress: data?.clientAddress || "",
+        date: data?.date || "",
+        amount: totals.fmtTotal,
+        currency: data?.currency || "INR",
+        data,
+      });
 
-    setData(updatedData);
+      const docId = saved?.id || data?.id || "";
+      const updatedData = { ...data, id: docId };
+      setData(updatedData);
 
-    saveDocument({
-      id: docId,
-      type: "invoice",
-      number: updatedData?.invoiceNo || "Untitled Invoice",
-      clientAddress: updatedData?.clientAddress || "",
-      date: updatedData?.date || "",
-      amount: totals.fmtTotal,
-      currency: updatedData?.currency || "INR",
-      data: updatedData,
-    });
+      const newUrl = `${window.location.pathname}?id=${docId}`;
+      window.history.replaceState(
+        { ...window.history.state, as: newUrl, url: newUrl },
+        "",
+        newUrl,
+      );
 
-    const newUrl = `${window.location.pathname}?id=${docId}`;
-    window.history.replaceState(
-      { ...window.history.state, as: newUrl, url: newUrl },
-      "",
-      newUrl,
-    );
-
-    setSaveStatus("saved");
+      setSaveStatus("saved");
+      showToast(
+        isUpdate
+          ? "Invoice updated successfully"
+          : "Invoice created successfully",
+        "success",
+      );
+    } catch (err: any) {
+      showToast(err?.message || "Failed to save invoice", "error");
+    }
     setTimeout(() => {
       setSaveStatus("idle");
     }, 2000);
@@ -121,7 +137,7 @@ function InvoicePageClient() {
         printing={printing}
         accentClass="bg-[#7A0000] hover:bg-[#5c0000]"
         onSave={handleSave}
-        saveStatus={saveStatus}
+        saveStatus={saveMutation.isPending ? "saving" : saveStatus}
       />
       <MobileTabBar activeTab={activeTab} onTabChange={setActiveTab} />
 

@@ -71,7 +71,7 @@ export interface GeneratorHeaderProps {
   printing: boolean;
   accentClass?: string;
   onSave?: () => void;
-  saveStatus?: "idle" | "saved";
+  saveStatus?: "idle" | "saving" | "saved";
 }
 
 export interface FormInputProps extends Omit<

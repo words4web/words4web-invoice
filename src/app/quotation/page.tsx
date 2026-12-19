@@ -22,7 +22,9 @@ import { RateCardFormSection } from "@/components/quotation/RateCardFormSection"
 import { useDocumentEditor } from "@/hooks/useDocumentEditor";
 import { MobileTabBar } from "@/components/MobileTabBar";
 import { Tab } from "@/types/forms";
-import { getDocumentById, saveDocument } from "@/utils/storage";
+import { getDocumentById } from "@/services/documentService";
+import { useSaveDocumentMutation } from "@/hooks/useDocuments";
+import { useToast } from "@/components/ToastProvider";
 
 import { DEFAULT_DATA } from "@/data/quotation";
 
@@ -52,50 +54,64 @@ function QuotationPageClient() {
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id");
     if (id) {
-      const doc = getDocumentById(id);
-      if (doc && doc?.type === "quotation") {
-        requestAnimationFrame(() => {
-          const loadedData = doc?.data as QuotationData;
-          setData({
-            ...DEFAULT_DATA,
-            ...loadedData,
-            gstNo: loadedData?.gstNo ?? "",
-            clientGstNo: loadedData?.clientGstNo ?? "",
-            hsnCode: loadedData?.hsnCode ?? "",
-          });
+      let active = true;
+      getDocumentById(id).then((doc) => {
+        if (!active || !doc || doc?.type !== "quotation") return;
+        const loadedData = doc?.data as QuotationData;
+        setData({
+          ...DEFAULT_DATA,
+          ...loadedData,
+          id: doc.id,
+          gstNo: loadedData?.gstNo ?? "",
+          clientGstNo: loadedData?.clientGstNo ?? "",
+          hsnCode: loadedData?.hsnCode ?? "",
         });
-      }
+      });
+      return () => {
+        active = false;
+      };
     }
   }, [setData]);
 
-  const handleSave = () => {
+  const { showToast } = useToast();
+  const saveMutation = useSaveDocumentMutation();
+  const handleSave = async () => {
+    const isUpdate = Boolean(data?.id);
     const totals = calcQuotationTotal(data?.items, data?.currency);
-    const numericTotal = totals?.total;
 
-    const docId = data?.id || crypto.randomUUID();
-    const updatedData = { ...data, id: docId };
+    try {
+      const saved = await saveMutation.mutateAsync({
+        id: data?.id || "",
+        type: "quotation",
+        number: data?.quotationNo || "Untitled Quotation",
+        clientAddress: data?.clientAddress || "",
+        date: data?.date || "",
+        amount: totals?.fmtTotal,
+        currency: data?.currency || "INR",
+        data,
+      });
 
-    setData(updatedData);
+      const docId = saved?.id || data?.id || "";
+      const updatedData = { ...data, id: docId };
+      setData(updatedData);
 
-    saveDocument({
-      id: docId,
-      type: "quotation",
-      number: updatedData?.quotationNo || "Untitled Quotation",
-      clientAddress: updatedData?.clientAddress || "",
-      date: updatedData?.date || "",
-      amount: totals?.fmtTotal,
-      currency: updatedData?.currency || "INR",
-      data: updatedData,
-    });
+      const newUrl = `${window.location.pathname}?id=${docId}`;
+      window.history.replaceState(
+        { ...window.history.state, as: newUrl, url: newUrl },
+        "",
+        newUrl,
+      );
 
-    const newUrl = `${window.location.pathname}?id=${docId}`;
-    window.history.replaceState(
-      { ...window.history.state, as: newUrl, url: newUrl },
-      "",
-      newUrl,
-    );
-
-    setSaveStatus("saved");
+      setSaveStatus("saved");
+      showToast(
+        isUpdate
+          ? "Quotation updated successfully"
+          : "Quotation created successfully",
+        "success",
+      );
+    } catch (err: any) {
+      showToast(err?.message || "Failed to save quotation", "error");
+    }
     setTimeout(() => {
       setSaveStatus("idle");
     }, 2000);
@@ -124,7 +140,7 @@ function QuotationPageClient() {
         printing={printing}
         accentClass="bg-[#8C52FF] hover:bg-[#723df7]"
         onSave={handleSave}
-        saveStatus={saveStatus}
+        saveStatus={saveMutation.isPending ? "saving" : saveStatus}
       />
       <MobileTabBar activeTab={activeTab} onTabChange={setActiveTab} />
 

@@ -1,36 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
-  getSavedDocuments,
-  deleteDocument,
-  duplicateDocument,
-} from "@/utils/storage";
-import { SavedDocument } from "@/types/document";
+  useDocumentsQuery,
+  useDeleteDocumentMutation,
+  useDuplicateDocumentMutation,
+} from "@/hooks/useDocuments";
 import { DocumentList } from "@/components/DocumentList";
 
 export default function Home() {
   const router = useRouter();
-  const [documents, setDocuments] = useState<SavedDocument[]>([]);
-
-  useEffect(() => {
-    requestAnimationFrame(() => {
-      setDocuments(getSavedDocuments());
-    });
-  }, []);
+  const { data: documents = [] } = useDocumentsQuery();
+  const deleteMutation = useDeleteDocumentMutation();
+  const duplicateMutation = useDuplicateDocumentMutation();
 
   const handleDelete = (id: string, name: string) => {
     if (confirm(`Are you sure you want to delete "${name}"?`)) {
-      const updated = deleteDocument(id);
-      setDocuments(updated);
+      deleteMutation.mutate(id);
     }
   };
 
   const handleDuplicate = (id: string) => {
-    const updated = duplicateDocument(id);
-    setDocuments(updated);
+    duplicateMutation.mutate(id);
   };
 
   return (
